@@ -1,0 +1,74 @@
+// Version: 3.0.0
+type CertificationExam__488023352 =
+  {description : Text; id : Text; name : Text};
+type ExamVersion__362219112 =
+  {
+    examId : Text;
+    id : Text;
+    scoredQuestions : Nat;
+    timeLimitMinutes : Nat;
+    totalQuestions : Nat;
+    versionName : Text
+  };
+type KnowledgeDomain__612774980 =
+  {
+    #FederalRequirements;
+    #Medications;
+    #OrderEntry;
+    #Other : Text;
+    #PatientSafety
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Question__254691067 =
+  {
+    correctOptionIndex : Nat;
+    explanation : Text;
+    id : Text;
+    isScored : Bool;
+    knowledgeDomain : KnowledgeDomain__612774980;
+    options : [Text];
+    text : Text;
+    versionId : Text
+  };
+actor ({
+  in var enriched : Bool;
+  stable exams :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CertificationExam__488023352]];
+      var elementIndex : Nat__490723111
+    };
+  stable questions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Question__254691067]];
+      var elementIndex : Nat__490723111
+    };
+  in var seeded : Bool;
+  stable versions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ExamVersion__362219112]];
+      var elementIndex : Nat__490723111
+    }
+}, {
+  stable exams :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CertificationExam__488023352]];
+      var elementIndex : Nat__490723111
+    };
+  stable questions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Question__254691067]];
+      var elementIndex : Nat__490723111
+    };
+  stable versions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ExamVersion__362219112]];
+      var elementIndex : Nat__490723111
+    }
+});
